@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Notes</title>
+</head>
+<body style="background: lightblue; text-align:center;">
+
+    <div style="background:white; padding:30px; margin:50px auto; width:350px;">
+
+        <h1>Quick Notes</h1>
+
+        <form method="POST" action="/">
+            <input type="text" name="title"
+                   placeholder="Enter Note Title" required>
+
+            <br><br>
+
+            <textarea name="content"
+                      placeholder="Write your note here"
+                      required></textarea>
+
+            <br><br>
+
+            <button type="submit">Add Note</button>
+        </form>
+
+       
+<h2>My Notes</h2>
+
+{% for note in notes %}
+<div>
+    <h3>{{ note[1] }}</h3>
+    <p>{{ note[2] }}</p>
+
+    <a href="/delete/{{ note[0] }}">
+        <button type="button">Delete</button>
+    </a>
+</div>
+{% endfor %}
+    </div>
+
+</body>
+</html>
